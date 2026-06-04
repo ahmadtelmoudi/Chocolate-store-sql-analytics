@@ -27,10 +27,12 @@ The complete analytical scope is driven by 4 modular, highly optimized SQL scrip
 ### 1. Customer Segmentation via LTV Percentiles
 This module aggregates individual transaction parameters to establish a customer's **Customer Lifetime Value (LTV)**. It applies statistical boundaries at the 25th and 75th percentiles to isolate value classes without hardcoded bias.
 
-* **💻 Executable Script:** [`1_customer_segmentation.sql`](1_customer_segmentation.sql)
-* **📊 Visual Output Reference:**
-![Customer Segmentation]![alt text](../images/Customer_segmentation_chart.png)
+* **💻 Executable Script:** 
 
+[`1_customer_segmentation.sql`](./Scripts/1_customer_segmentation.sql)
+* **📊 Visual Output Reference:**
+
+![Customer Segmentation](./images/Customer_segmentation_chart.png)
 #### 📈 Key Findings & Metric Benchmarks:
 * **High-Value Tiers (Top 25%):** Represents 12,500 VIP customers driving an elite average lifetime value of **$686.63** per customer, contributing heavily to total profits.
 * **Mid-Value Tiers (50% Core):** Represents 25,001 stable performers with an average LTV of **$503.42**.
@@ -46,9 +48,12 @@ This module aggregates individual transaction parameters to establish a customer
 ### 2. Customer Cohort & Monthly Retention Tracking
 This framework establishes a dynamic time-series tracker. It maps each customer to their "Birth Month" (first transaction date) and tracks their purchasing longevity over subsequent cycles using a generated `cohort_index`.
 
-* **💻 Executable Script:** [`2_cohort_analysis.sql`](2_cohort_analysis.sql)
+* **💻 Executable Script:** 
+
+[`2_cohort_analysis.sql`](./Scripts/2_cohort_analysis.sql)
 * **📊 Visual Output Reference:**
-![Cohort Retention Heatmap][alt.text](../images/Cohort_retention_heatmap.png)
+
+![Cohort Retention Heatmap](./images/Cohort_retention_heatmap.png)
 
 #### 📈 Key Findings & Metric Benchmarks:
 * **Baseline Cohort Acquisition:** Cohort volumes are highly dense, averaging ~40,000 orders monthly throughout the 24-month horizon.
@@ -64,9 +69,12 @@ This framework establishes a dynamic time-series tracker. It maps each customer 
 ### 3. Customer Churn & Recency Analysis
 A strict compliance query utilizing window ranking and date mathematics. This module isolates each customer's absolute last purchase date and flags them as **'Churned'** if no transaction occurred within 6 Months relative to the dataset's maximum date window.
 
-* **💻 Executable Script:** [`3_retention_churn_analysis.sql`](3_retention_churn_analysis.sql)
+* **💻 Executable Script:** 
+
+[`3_retention_churn_analysis.sql`](./Scripts/3_retention_churn_analysis.sql)
 * **📊 Visual Output Reference:**
-![Customer Lifecycle Status][alt.text](../images/Retention_churn_percentage_chart.png)
+
+![Customer Lifecycle Status](./images/Retention_churn_percentage_chart.png)
 
 #### 📈 Key Findings & Metric Benchmarks:
 * **High Transaction Frequency:** The chocolate customer base displays exceptionally high behavioral momentum. Over 56% of all historical accounts recorded verified purchases within the final quarter (Q4 2024), demonstrating intense customer engagement.
@@ -83,9 +91,13 @@ The pinnacle executive dashboard script split into two high-level modules:
 1. **Time-Series Macro Analysis:** Computes Month-over-Month (MoM) revenue growth rates and applies a 3-month rolling moving average (`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`) to smooth seasonality.
 2. **ABC Product Inventory Classification:** Applies the **Pareto Principle** (80/20 rule) to categorize all 202 items based on running cumulative profit contribution shares.
 
-* **💻 Executable Script:** [`4_executive_intelligence_dash.sql`](4_executive_intelligence_dash.sql)
+* **💻 Executable Script:** 
+
+[`4_executive_intelligence_dash.sql`](./Scripts/4_executive_intelligence_dash.sql)
+
 * **📊 Visual Output Reference:**
-![Executive Financial Trends][alt.text](../images/Executive_financial_trend.png)
+
+![Executive Financial Trends](./images/Executive_financial_trend.png)
 
 #### 📈 Key Findings & Metric Benchmarks:
 * **Macro Stability:** Monthly store revenue is highly resilient, consistently fluctuating in a secure bracket between **$968K** and **$1.09M** per month.
